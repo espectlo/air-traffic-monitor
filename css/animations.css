@@ -1,0 +1,120 @@
+/* ==========================================================================
+   animations.css — Animaciones: brillo pulsante, desvanecimientos,
+   deslizamientos, escalados, alertas y entrada de paneles.
+   Respeta la preferencia del sistema "reducir movimiento".
+   ========================================================================== */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.35), 0 0 2px rgba(var(--accent-rgb), 0.8); }
+  50% { box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.65), 0 0 6px rgba(var(--accent-rgb), 1); }
+}
+.glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 300ms var(--ease); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Entrada escalonada de la interfaz tras el arranque */
+body:not(.booting) .topbar { animation: slide-in-down 600ms var(--ease) backwards; }
+body:not(.booting) .dashboard .card { animation: fade-up 500ms var(--ease) backwards; }
+body:not(.booting) .dashboard .card:nth-child(1) { animation-delay: 60ms; }
+body:not(.booting) .dashboard .card:nth-child(2) { animation-delay: 100ms; }
+body:not(.booting) .dashboard .card:nth-child(3) { animation-delay: 140ms; }
+body:not(.booting) .dashboard .card:nth-child(4) { animation-delay: 180ms; }
+body:not(.booting) .dashboard .card:nth-child(5) { animation-delay: 220ms; }
+body:not(.booting) .dashboard .card:nth-child(6) { animation-delay: 260ms; }
+body:not(.booting) .dashboard .card:nth-child(7) { animation-delay: 300ms; }
+body:not(.booting) .dashboard .card:nth-child(8) { animation-delay: 340ms; }
+body:not(.booting) .dashboard .card:nth-child(9) { animation-delay: 380ms; }
+body:not(.booting) .dashboard .card:nth-child(10) { animation-delay: 420ms; }
+body:not(.booting) .sidebar { animation: slide-in-left 600ms var(--ease) 150ms backwards; }
+body:not(.booting) .station { animation: slide-in-left 600ms var(--ease) 250ms backwards; }
+body:not(.booting) .traffic { animation: slide-in-right 600ms var(--ease) 250ms backwards; }
+body:not(.booting) .radar-area { animation: scale-in 700ms var(--ease) 200ms backwards; }
+body:not(.booting) .map-area { animation: fade-up 700ms var(--ease) 350ms backwards; }
+
+/* Avión del logotipo cruzando */
+@keyframes plane-fly {
+  0% { transform: translate(-28px, 12px) rotate(-18deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(40px, -12px) rotate(-18deg); opacity: 0; }
+}
+.plane-fly { animation: plane-fly 6s ease-in-out infinite; }
+
+/* Contadores que cambian */
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); color: #fff; text-shadow: 0 0 14px rgba(var(--accent-rgb), 1); }
+  100% { transform: scale(1); }
+}
+.bump { display: inline-block; animation: bump 450ms var(--ease); }
+
+/* Filas nuevas de la tabla */
+@keyframes row-new {
+  from { background: rgba(var(--accent-rgb), 0.35); }
+  to { background: transparent; }
+}
+.ac-table tbody tr.row-new { animation: row-new 900ms var(--ease); }
+
+/* Emergencias */
+@keyframes blink { from { opacity: 1; } to { opacity: 0.45; } }
+@keyframes emerg-row {
+  from { box-shadow: inset 3px 0 0 var(--danger); }
+  to { box-shadow: inset 3px 0 0 var(--danger), inset 0 0 22px rgba(var(--danger-rgb), 0.35); }
+}
+@keyframes emerg-pulse {
+  from { box-shadow: 0 0 12px rgba(var(--danger-rgb), 0.4); }
+  to { box-shadow: 0 0 32px rgba(var(--danger-rgb), 0.85); }
+}
+
+/* Anillo de la estación en el mapa */
+@keyframes ping-ring {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Captura del radar */
+@keyframes camera-flash { from { opacity: 0.6; } to { opacity: 0; } }
+
+/* Notificaciones */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(30px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(30px) scale(0.96); }
+}
+
+/* Reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

@@ -1,0 +1,93 @@
+/* ==========================================================================
+   variables.css — Sistema de diseño: colores, tipografía, medidas y temas.
+   Cambiar de tema solo redefine las variables de acento.
+   ========================================================================== */
+:root {
+  /* Superficies */
+  --bg: #050505;
+  --bg-2: #111111;
+  --bg-3: #171a19;
+  --panel: rgba(14, 18, 16, 0.66);
+  --panel-strong: rgba(10, 13, 12, 0.88);
+  --panel-solid: #0b0e0d;
+
+  /* Acento (tema verde por defecto) */
+  --accent: #00ff66;
+  --accent-2: #00ff99;
+  --accent-rgb: 0, 255, 102;
+  --accent-ink: #00170a;
+
+  /* Texto */
+  --text: #f3fff8;
+  --text-dim: rgba(225, 245, 233, 0.68);
+  --text-mute: rgba(205, 230, 215, 0.42);
+
+  /* Estados */
+  --ok: #00ff88;
+  --info: #3cc8ff;
+  --warn: #ffb020;
+  --danger: #ff3b5c;
+  --danger-rgb: 255, 59, 92;
+
+  /* Líneas, brillos y sombras */
+  --line: rgba(var(--accent-rgb), 0.16);
+  --line-2: rgba(var(--accent-rgb), 0.28);
+  --line-strong: rgba(var(--accent-rgb), 0.55);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --glow-sm: 0 0 6px rgba(var(--accent-rgb), 0.55);
+  --glow: 0 0 14px rgba(var(--accent-rgb), 0.45), 0 0 2px rgba(var(--accent-rgb), 0.8);
+  --glow-lg: 0 0 30px rgba(var(--accent-rgb), 0.35), 0 0 8px rgba(var(--accent-rgb), 0.6);
+  --text-glow: 0 0 10px rgba(var(--accent-rgb), 0.65);
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  /* Tipografía */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+  --font-display: "Bahnschrift", "DIN Alternate", "Segoe UI", "Roboto Condensed", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+
+  /* Geometría */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-xs: 6px;
+  --gap: 10px;
+  --header-h: 74px;
+  --status-h: 28px;
+  --sb-w: 58px;
+  --left-w: 262px;
+  --right-w: 450px;
+  --map-h: clamp(170px, 25vh, 330px);
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t: 300ms var(--ease);
+  --t-fast: 160ms var(--ease);
+
+  color-scheme: dark;
+}
+
+/* Tema azul */
+body.theme-blue {
+  --accent: #00c8ff;
+  --accent-2: #5ce1ff;
+  --accent-rgb: 0, 200, 255;
+  --accent-ink: #001520;
+}
+
+/* Tema ámbar (fósforo clásico de radar) */
+body.theme-amber {
+  --accent: #ffb000;
+  --accent-2: #ffcc4d;
+  --accent-rgb: 255, 176, 0;
+  --accent-ink: #201500;
+}
+
+/* Medidas adaptativas */
+@media (max-width: 1500px) {
+  :root { --right-w: 360px; --left-w: 236px; --header-h: 68px; }
+}
+@media (max-width: 1280px) {
+  :root { --right-w: 330px; --left-w: 220px; }
+}
+@media (max-height: 820px) {
+  :root { --header-h: 60px; --map-h: clamp(150px, 22vh, 260px); }
+}

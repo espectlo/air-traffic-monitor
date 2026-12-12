@@ -1,0 +1,138 @@
+==============================================================
+  AIR TRAFFIC MONITOR  ·  XE1EE - N1KEE
+  Cómo instalarlo en otra computadora
+==============================================================
+
+
+QUÉ HACE FALTA
+--------------
+
+  1. La carpeta completa del programa (pesa unos 3 MB).
+  2. Python 3 (gratis). Solo hace falta para ver aviones REALES.
+  3. Un navegador actualizado: Chrome, Edge o Firefox.
+  4. Conexión a internet.
+
+  No hay que instalar nada más: ni librerías, ni programas extra,
+  ni crear cuentas.
+
+
+PASO 1 · Copiar la carpeta
+--------------------------
+
+  Copie la carpeta entera (con USB, Google Drive, etc.) a cualquier
+  lugar de la otra computadora, por ejemplo al Escritorio.
+
+  Debe contener:
+
+      INICIAR.bat        <- el que se usa para abrir el programa
+      servidor.py
+      index.html
+      css\   js\   lib\   assets\      (carpetas, no borrar)
+
+  La carpeta "__pycache__", si aparece, no hace falta copiarla.
+
+
+PASO 2 · Instalar Python 3  (solo una vez)
+------------------------------------------
+
+  1. Entre a  https://www.python.org/downloads/
+  2. Pulse el botón amarillo "Download Python 3.x".
+  3. Abra el instalador descargado.
+  4. MUY IMPORTANTE: en la primera pantalla marque la casilla
+
+         [x] Add python.exe to PATH
+
+     y después pulse "Install Now".
+  5. Espere a que termine y pulse "Close".
+
+  Para comprobarlo: abra el menú Inicio, escriba  cmd , pulse Enter
+  y en la ventana negra escriba:
+
+      py --version
+
+  Debe responder algo como  "Python 3.13.1". Si responde eso, listo.
+
+
+PASO 3 · Abrir el programa
+--------------------------
+
+  Haga doble clic en  INICIAR.bat
+
+  - Se abre una ventana negra (el servidor) y, al segundo, el
+    navegador con el radar.
+  - NO cierre la ventana negra mientras use el programa. Puede
+    minimizarla.
+  - Para terminar: cierre el navegador y la ventana negra.
+
+  La dirección del programa es:  http://127.0.0.1:8787
+  (si el navegador no se abre solo, escríbala a mano).
+
+
+SIN PYTHON: MODO SIMULACIÓN
+---------------------------
+
+  Si no se instala Python, INICIAR.bat abre el programa igual, pero
+  con 150-300 aviones SIMULADOS (no reales). También puede abrir
+  index.html con doble clic para ver la simulación.
+
+  En la parte de arriba de la pantalla se indica el modo:
+      "DATOS REALES"   o   "SIMULACIÓN"
+
+
+PROBLEMAS FRECUENTES
+--------------------
+
+  * Windows dice "Windows protegió su PC" al abrir INICIAR.bat
+      Pulse "Más información" y luego "Ejecutar de todas formas".
+      Pasa porque el archivo viene de otra computadora.
+
+  * La ventana negra dice "No se encontró Python"
+      Python no está instalado o no se marcó "Add python.exe to PATH".
+      Vuelva a ejecutar el instalador de Python, elija "Modify" o
+      "Repair", o desinstale y repita el PASO 2 marcando la casilla.
+
+  * Se abre la Microsoft Store al intentar usar Python
+      Es un acceso directo de Windows, no el Python real. Instale
+      Python desde python.org como dice el PASO 2.
+
+  * Sale en modo SIMULACIÓN aunque Python está instalado
+      - Compruebe que abrió INICIAR.bat (no index.html).
+      - Compruebe que la ventana negra sigue abierta.
+      - Compruebe la conexión a internet.
+      - Recargue la página con F5.
+
+  * No aparecen aviones o aparecen pocos
+      Depende de los receptores ADS-B de voluntarios en esa zona.
+      Pruebe a aumentar el radio (barra lateral) o cambiar de
+      aeropuerto en la pestaña "Ubicación".
+
+  * El mapa de abajo se ve negro o vacío
+      Falta internet o el navegador bloquea el mapa. Recargue con F5.
+
+  * El antivirus avisa sobre servidor.py
+      Es un servidor que solo funciona dentro de la propia
+      computadora (127.0.0.1); nadie de afuera puede conectarse.
+      Puede permitirlo.
+
+
+EN MAC O LINUX
+--------------
+
+  INICIAR.bat es solo para Windows. En Mac o Linux abra la Terminal
+  dentro de la carpeta del programa y escriba:
+
+      python3 servidor.py
+
+  Luego abra  http://127.0.0.1:8787  en el navegador.
+
+
+CLAVES DE API (OPCIONAL)
+------------------------
+
+  El programa funciona sin ninguna clave. Si se tiene alguna
+  (Airplanes.live, ADS-B Exchange, FlightAware, AviationStack,
+  OpenAIP) se escribe en la pestaña "Configuración". Las claves se
+  guardan solo en ese navegador: en otra computadora hay que
+  escribirlas de nuevo.
+
+==============================================================

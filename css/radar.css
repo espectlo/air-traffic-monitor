@@ -1,0 +1,135 @@
+/* ==========================================================================
+   radar.css — Área del radar PPI: barra de pestañas, lienzo, HUD,
+   efectos de pantalla (líneas de barrido y viñeta) y alerta de emergencia.
+   ========================================================================== */
+
+.radar-area { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; min-height: 0; }
+
+/* ---------------- Pestañas ---------------- */
+.tabs {
+  position: relative;
+  display: flex; gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative; z-index: 1;
+  flex: 1 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 32px; padding: 0 14px;
+  border: 0; border-radius: 9px;
+  background: transparent;
+  color: var(--text-dim);
+  font: 600 12px/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+.tab i { color: var(--accent); font-size: 12px; opacity: 0.85; transition: transform var(--t); }
+.tab:hover { color: #fff; background: rgba(var(--accent-rgb), 0.07); }
+.tab:hover i { transform: scale(1.15); }
+.tab.active { color: #fff; }
+.tab.active i { opacity: 1; filter: drop-shadow(0 0 6px var(--accent)); }
+.tab-ink {
+  position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.25), rgba(var(--accent-rgb), 0.1));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--glow), inset 0 0 12px rgba(var(--accent-rgb), 0.15);
+  transition: left var(--t), width var(--t), opacity var(--t);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------------- Lienzo del radar ---------------- */
+.radar-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.06), transparent 65%),
+    #030504;
+  overflow: hidden;
+  box-shadow: var(--shadow), inset 0 0 60px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(var(--accent-rgb), 0.04);
+}
+.radar-wrap canvas { position: absolute; inset: 0; display: block; touch-action: none; cursor: crosshair; }
+.radar-wrap canvas.grabbing { cursor: grabbing; }
+/* Líneas de barrido CRT y viñeta */
+.radar-wrap::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 10;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  mix-blend-mode: multiply;
+}
+.radar-wrap.flash::before {
+  content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none;
+  background: #fff; animation: camera-flash 500ms ease-out forwards;
+}
+
+/* ---------------- HUD ---------------- */
+.hud { position: absolute; z-index: 15; pointer-events: none; font: 600 10.5px/1.5 var(--font-mono); color: var(--text-dim); letter-spacing: 0.06em; }
+.hud b { color: var(--accent); font-weight: 700; text-shadow: var(--glow-sm); }
+.hud-tl { left: 14px; top: 12px; }
+.hud-title { font: 700 12px/1.4 var(--font-mono); color: #fff; letter-spacing: 0.16em; text-shadow: var(--text-glow); }
+.hud-title span { color: var(--accent); }
+.hud-tr { right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+.hud-btn {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  border: 1px solid var(--line-2);
+  background: rgba(5, 8, 7, 0.75);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
+  font-size: 12px;
+  transition: all var(--t-fast);
+}
+.hud-btn:hover { border-color: var(--accent); box-shadow: var(--glow); color: #fff; transform: scale(1.06); }
+.hud-btn.on { background: rgba(var(--accent-rgb), 0.3); color: #fff; border-color: var(--accent); box-shadow: var(--glow); }
+.hud-bl { left: 14px; bottom: 12px; }
+.hud-br { right: 14px; bottom: 12px; text-align: right; }
+.legend { display: flex; gap: 12px; font-size: 9.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lg-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: var(--glow-sm); }
+.lg-dot.sel { background: #fff; box-shadow: 0 0 6px #fff; }
+.lg-dot.em { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+
+/* La tarjeta de vuelo desplaza los botones del HUD */
+.radar-wrap:has(.flight-card.open) .hud-tr { opacity: 0; pointer-events: none; }
+.hud-tr { transition: opacity var(--t); }
+
+/* ---------------- Alerta de emergencia ---------------- */
+.emerg-banner {
+  position: absolute; z-index: 20;
+  left: 50%; top: 12px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 9px;
+  max-width: 70%;
+  padding: 8px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--danger-rgb), 0.8);
+  background: rgba(60, 6, 16, 0.85);
+  color: #fff;
+  font: 700 12px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 24px rgba(var(--danger-rgb), 0.55);
+  animation: emerg-pulse 1s infinite alternate;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.emerg-banner i { color: var(--danger); }
+
+@media (max-width: 860px) {
+  .tab span { display: none; }
+  .tab { padding: 0 10px; }
+  .hud-bl { display: none; }
+  .hud-br { font-size: 9.5px; }
+  .drawer { left: 6px; right: 6px; top: 6px; max-height: calc(100% - 12px); padding: 14px; }
+}

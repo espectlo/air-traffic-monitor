@@ -1,0 +1,121 @@
+/* ==========================================================================
+   map.css — Mapa Leaflet: contenedor, controles, marcadores personalizados,
+   ventanas emergentes y teñido del mapa base según el tema.
+   ========================================================================== */
+
+.map-area { position: relative; min-height: 0; overflow: hidden; padding: 0; transition: opacity var(--t); }
+#map { position: absolute; inset: 0; border-radius: var(--radius); background: #050706; }
+.map-resizer {
+  position: absolute; z-index: 1001; left: 50%; top: 0; transform: translateX(-50%);
+  width: 80px; height: 12px; cursor: ns-resize;
+  touch-action: none;
+}
+.map-resizer::after { content: ""; position: absolute; left: 20px; right: 20px; top: 4px; height: 3px; border-radius: 3px; background: rgba(var(--accent-rgb), 0.5); box-shadow: var(--glow-sm); transition: background var(--t-fast); }
+.map-resizer:hover::after { background: var(--accent); }
+
+/* Teñido del mapa base para integrarlo con el tema */
+.leaflet-container { background: #050706; font-family: var(--font-ui); outline: none; }
+.leaflet-tile-pane { filter: brightness(0.7) contrast(1.2) saturate(0.6); }
+body.theme-green .leaflet-tile-pane { filter: brightness(0.62) contrast(1.35) sepia(0.6) hue-rotate(75deg) saturate(2.2); }
+body.theme-blue .leaflet-tile-pane { filter: brightness(0.62) contrast(1.35) sepia(0.6) hue-rotate(165deg) saturate(2); }
+body.theme-amber .leaflet-tile-pane { filter: brightness(0.62) contrast(1.35) sepia(0.8) hue-rotate(-12deg) saturate(1.8); }
+
+/* Controles superpuestos */
+.map-ctrl {
+  position: absolute; z-index: 1000; left: 10px; top: 10px; right: 10px;
+  display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+  pointer-events: none;
+}
+.map-title {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 28px; padding: 0 12px; margin-right: 4px;
+  border-radius: 8px;
+  background: rgba(5, 8, 7, 0.82);
+  border: 1px solid var(--line-2);
+  font: 700 10.5px/1 var(--font-ui); text-transform: uppercase; letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+}
+.map-title i { color: var(--accent); }
+.map-tg {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(5, 8, 7, 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--text-mute);
+  font: 600 11px/1 var(--font-ui);
+  transition: all var(--t-fast);
+}
+.map-tg i { font-size: 10.5px; }
+.map-tg:hover { color: #fff; border-color: var(--line-strong); }
+.map-tg.on { color: #fff; border-color: var(--line-strong); background: rgba(var(--accent-rgb), 0.16); }
+.map-tg.on i { color: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+#mapFit { margin-left: auto; }
+
+/* Atribución */
+.leaflet-control-attribution { background: rgba(5, 8, 7, 0.75) !important; color: var(--text-mute) !important; font-size: 9.5px; border-radius: 6px 0 0 0; }
+.leaflet-control-attribution a { color: var(--text-dim) !important; }
+
+/* Marcadores de aeronave */
+.ac-mk-wrap { background: none; border: 0; }
+.ac-mk {
+  width: 22px; height: 22px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.9)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+  transition: transform 900ms linear, color var(--t);
+  cursor: pointer;
+}
+.ac-mk svg { width: 100%; height: 100%; fill: currentColor; stroke: none; overflow: visible; }
+.ac-mk svg .rotor { fill: none; stroke: currentColor; animation: spin 0.4s linear infinite; transform-origin: center; transform-box: fill-box; }
+.ac-mk:hover { color: #fff; }
+#map.z-low .ac-mk { width: 15px; height: 15px; margin: 3.5px; }
+.ac-mk.sel { color: #fff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px var(--accent)); }
+.ac-mk.sel svg { transform: scale(1.3); }
+.ac-mk.emerg { color: var(--danger); filter: drop-shadow(0 0 6px var(--danger)); animation: blink 0.6s infinite alternate; }
+
+/* Estación */
+.station-mk { background: none; border: 0; display: grid; place-items: center; color: #fff; font-size: 14px; text-shadow: 0 0 8px var(--accent); }
+.station-mk i { position: relative; z-index: 1; }
+.station-mk .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); box-shadow: var(--glow); animation: ping-ring 2s infinite; }
+
+/* Aeropuertos de la ruta seleccionada */
+.route-ap { background: none; border: 0; display: grid; place-items: center; }
+.route-ap span {
+  padding: 3px 7px; border-radius: 5px;
+  background: rgba(5, 8, 7, 0.9);
+  border: 1px solid var(--accent);
+  color: #fff; font: 700 10.5px/1 var(--font-mono); letter-spacing: 0.06em;
+  box-shadow: var(--glow-sm);
+}
+.route-ap.dst span { border-color: #fff; }
+
+/* Tooltips y ventanas emergentes */
+.leaflet-tooltip.map-tip {
+  background: rgba(8, 12, 10, 0.94);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  border-radius: 7px;
+  box-shadow: var(--shadow), var(--glow-sm);
+  font: 500 11px/1.35 var(--font-mono);
+  padding: 5px 8px;
+}
+.leaflet-tooltip.map-tip b { color: #fff; }
+.leaflet-tooltip-top.map-tip::before { border-top-color: var(--line-2); }
+.glass-popup .leaflet-popup-content-wrapper {
+  background: linear-gradient(180deg, rgba(16, 22, 19, 0.95), rgba(6, 9, 8, 0.95));
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  box-shadow: var(--shadow), var(--glow-sm);
+  backdrop-filter: blur(10px);
+}
+.glass-popup .leaflet-popup-tip { background: rgba(10, 14, 12, 0.95); border: 1px solid var(--line-2); }
+.glass-popup .leaflet-popup-content { margin: 12px 14px; font-size: 12px; }
+.glass-popup a.leaflet-popup-close-button { color: var(--text-dim); }
+.ap-pop-head { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+.ap-pop-head b { display: block; font: 700 14px/1.2 var(--font-mono); }
+.ap-pop-head small { color: var(--text-dim); font-size: 11px; }
+.ap-pop-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font: 500 11px/1.3 var(--font-mono); color: var(--text-dim); }
+.ap-pop-actions { display: flex; gap: 6px; margin-top: 10px; }
